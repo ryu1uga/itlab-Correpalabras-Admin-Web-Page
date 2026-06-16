@@ -19,22 +19,21 @@ export const fetchUsers = async () => {
   }
 };
 
-export const updateUser = async (id, userData) => {
+export const updateUserRole = async (id, userType) => {
   try {
-    const response = await fetch(`${process.env.REACT_APP_API_URL}/Users/${id}`, {
+    const response = await fetch(`${process.env.REACT_APP_API_URL}/Users/${id}/role`, {
       method: 'PUT',
       headers: getHeaders(),
-      body: JSON.stringify(userData),
+      body: JSON.stringify(userType),
     });
 
     const data = await handleResponse(response);
     if (!data) {
-      throw new Error('Error al actualizar el usuario: respuesta vacía del servidor');
+      throw new Error('Error al actualizar el rol: respuesta vacía del servidor');
     }
     return data;
-    
   } catch (error) {
-    console.error('Error updating user:', error);
+    console.error('Error updating user role:', error);
     throw error;
   }
 };

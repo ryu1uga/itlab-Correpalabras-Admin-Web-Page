@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { fetchUsers, updateUser } from "../../services/userServices";
+import { fetchUsers, updateUserRole } from "../../services/userServices";
 import './Usuarios.css';
 
 function Usuarios() {
@@ -18,19 +18,12 @@ function Usuarios() {
     }
   };
 
-  const handleAdminChange = async (id, currentUser) => {
+  const handleAdminChange = async (id, currentUserType) => {
     try {
-      const updatedUser = {
-        name: currentUser.name,
-        email: currentUser.email,
-        userType: currentUser.userType === 1 ? 0 : 1,
-      };
-
-      await updateUser(id, updatedUser);
-
+      await updateUserRole(id, currentUserType === 1 ? 0 : 1);
       await loadUsers();
     } catch (error) {
-      console.error("Error updating user:", error);
+      console.error("Error updating user role:", error);
     }
   };
 
@@ -59,7 +52,7 @@ function Usuarios() {
                   className={`status-btn ${
                     row?.userType === 1 ? "admin" : "no-admin"
                   }`}
-                  onClick={() => handleAdminChange(row.id, row)}
+                  onClick={() => handleAdminChange(row.id, row.userType)}
                 >
                   {row?.userType === 1 ? "Remover" : "Asignar"}
                 </button>
