@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from 'react-router-dom';
+import { getApiImageUrl } from '../../utils/imageUtils';
 import PageItem from "../../components/PageItem/PageItem.js";
 import ModalConfirmation from "../../components/ModalConfirmation/ModalConfirmation.js";
 import './EditarCuentos.css';
@@ -68,7 +69,7 @@ function EditarCuentos() {
                   setAuthor(storyData.author || '');
                   setIllustrator(storyData.illustrator || '');
                   setTitle(storyData.title || '');
-                  setPreviewSource(storyData.thumbnail || '');
+                  setPreviewSource(getApiImageUrl(storyData.thumbnail) || '');
 
                   const [categoriesData, languagesData] = await Promise.all([
                     fetchCategories(),
@@ -605,7 +606,7 @@ const handlePageImageChange = (pageIndex, file) => {
                             {attachments[activeLanguage]?.imageUrl && (
                             <div className="cover-preview">
                                 <img
-                                src={attachments[activeLanguage].imageUrl}
+                                src={getApiImageUrl(attachments[activeLanguage].imageUrl)}
                                 alt={`Portada en ${languages.find(lang => lang.id === activeLanguage)?.name || ''}`}
                                 className="cover-image"
                                 />

@@ -1,17 +1,18 @@
 import { useNavigate } from 'react-router-dom';
 import './StoryCard.css';
+import { getApiImageUrl } from '../../utils/imageUtils';
 
 function StoryCard({ story, onDelete }) {
   const navigate = useNavigate();
-  
+
   const handleEditar = (id) => {
     navigate(`/editar-cuento/${id}`);
   };
-  
+
   return (
     <div className="story-card-container">
       <div className="thumbnail-container">
-        <img className="story-thumbnail" src={story.thumbnail} alt={story.title} />
+        <img className="story-thumbnail" src={getApiImageUrl(story.thumbnail)} alt={story.title} />
       </div>
       <div className="story-details">
         <h2 className="story-title">{story.title}</h2>

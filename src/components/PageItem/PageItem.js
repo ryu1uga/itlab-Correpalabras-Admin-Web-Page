@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { validateImageFile } from '../../services/storyServices';
+import { getApiImageUrl } from '../../utils/imageUtils';
 import './PageItem.css';
 
 const PageItem = ({
@@ -17,7 +18,7 @@ const PageItem = ({
   isLast
 }) => {
   // Estado local solo para preview
-  const [previewUrl, setPreviewUrl] = useState(page.imageUrl || '');
+  const [previewUrl, setPreviewUrl] = useState(getApiImageUrl(page.imageUrl) || '');
 
   const languageId = selectedLanguages[0]; // Solo trabajamos con el idioma activo
 

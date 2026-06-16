@@ -202,7 +202,7 @@ function Avatars() {
       {avatars.map(avatar => (
         <div key={avatar.id} className="avatar-card">
           <div className="avatar-image-container">
-            <img src={avatar.avatarUrl} alt="Avatar" className="avatar-image" />
+            <img src={`${process.env.REACT_APP_API_URL}/Avatars/${avatar.id}/image`} alt="Avatar" className="avatar-image" />
           </div>
           <div className="avatar-card-footer">
             {avatar.storyTitle && (
